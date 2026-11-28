@@ -1,0 +1,5 @@
+# Normaliza as quebras de linha: LF no repositório, nativo na área de trabalho
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.svg text eol=lf

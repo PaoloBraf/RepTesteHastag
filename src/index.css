@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Paleta ARCH STUDIO em HSL
+       --paper  #F5F3EF  off-white / papel
+       --ink    #1A1A1A  preto fosco
+       --sand   #D9CFC1  bege / areia
+       --stone  #8A8580  cinza pedra
+       --earth  #6E5C4E  terroso de acento */
+    --paper: 40 21% 95%;
+    --ink: 0 0% 10%;
+    --sand: 34 25% 80%;
+    --stone: 40 4% 53%;
+    --earth: 28 17% 37%;
+    --border: 34 25% 80%;
+    --destructive: 8 42% 42%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans font-normal antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  ::selection {
+    @apply bg-sand text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-1 ring-earth ring-offset-4 ring-offset-paper;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-light text-ink;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Rotulo pequeno em caixa alta, ex: 01 / RESIDENCIAL */
+  .label-caps {
+    @apply font-sans text-label font-medium uppercase tracking-label text-stone;
+  }
+
+  .display-xl {
+    @apply font-display font-light leading-[0.92] tracking-tightest;
+    font-size: clamp(3rem, 11vw, 9.5rem);
+  }
+
+  .display-lg {
+    @apply font-display font-light leading-[0.98] tracking-tightest;
+    font-size: clamp(2.5rem, 6.5vw, 5.25rem);
+  }
+
+  .display-md {
+    @apply font-display font-light leading-[1.05] tracking-display;
+    font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+  }
+
+  .display-sm {
+    @apply font-display font-light leading-[1.15] tracking-display;
+    font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  }
+
+  .rule {
+    @apply border-0 border-t border-sand;
+  }
+
+  /* Link editorial: sublinhado fino que se revela da esquerda para a direita */
+  .link-quiet {
+    @apply relative inline-block text-ink transition-colors duration-250 ease-out hover:text-earth;
+  }
+  .link-quiet::after {
+    content: "";
+    @apply absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-earth transition-transform duration-400 ease-out;
+  }
+  .link-quiet:hover::after,
+  .link-quiet:focus-visible::after {
+    @apply scale-x-100;
+  }
+
+  /* Imagem que ganha cor e respira levemente no hover */
+  .media-frame {
+    @apply relative overflow-hidden bg-sand/40;
+  }
+  .media-frame img {
+    @apply h-full w-full object-cover transition-all duration-700 ease-editorial;
+    filter: saturate(0.45) contrast(1.02);
+  }
+  .group:hover .media-frame img,
+  .media-frame:hover img {
+    transform: scale(1.03);
+    filter: saturate(1) contrast(1);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
