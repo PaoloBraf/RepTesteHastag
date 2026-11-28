@@ -35,9 +35,21 @@ npm run typecheck  # apenas a verificação de tipos
 | `/contato` | Formulário validado e informações de contato |
 | qualquer outra | Página 404 |
 
-Como é uma aplicação de página única, ao publicar em um servidor estático configure o
-fallback de todas as rotas para `index.html` (na Vercel e na Netlify isso já é o padrão
-para projetos Vite; no Nginx, use `try_files $uri /index.html`).
+## Publicação
+
+O projeto está pronto para a Vercel. Basta importar o repositório em
+[vercel.com/new](https://vercel.com/new): o [vercel.json](vercel.json) já define o
+framework, o comando de build e a pasta de saída, então não é preciso configurar nada no
+painel. Não há variáveis de ambiente a definir.
+
+Como é uma aplicação de página única, o `vercel.json` também redireciona para
+`index.html` qualquer rota que não corresponda a um arquivo. Sem isso, abrir
+`/projetos/casa-horizonte` direto na barra de endereços, ou simplesmente recarregar a
+página, devolveria 404. Arquivos existentes têm prioridade sobre esse redirecionamento,
+então os assets continuam sendo servidos normalmente.
+
+Para publicar em outro servidor estático, reproduza a mesma regra. No Nginx:
+`try_files $uri /index.html`.
 
 ## Onde trocar as imagens
 
